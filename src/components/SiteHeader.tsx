@@ -20,6 +20,7 @@ const nav = [
   { href: "/partners", label: "Partners" },
   { href: "/board-of-advisors", label: "Board of Advisors" },
   { href: "/contact", label: "Contact" },
+  { href: "/news-and-media", label: "News & Media" },
 ] as const;
 
 const projectsDropdown = {
@@ -81,7 +82,7 @@ export function SiteHeader() {
   });
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -119,7 +120,7 @@ export function SiteHeader() {
               priority
             />
           </Link>
-          <nav className="hidden md:flex items-center gap-8 text-sm">
+          <nav className="hidden lg:flex items-center gap-6 text-sm">
             {/* Projects dropdown */}
             <div
               ref={dropdownRef}
@@ -170,11 +171,20 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative pb-1 transition-colors
-                  after:content-[''] after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-primary
-                  after:scale-x-0 after:origin-center after:transition-transform after:duration-300
-                  hover:after:scale-x-100
-                  ${pathname === item.href ? 'text-primary after:scale-x-100' : 'text-foreground/70 hover:text-primary'}`}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={
+                  item.href === "/news-and-media"
+                    ? `inline-flex items-center whitespace-nowrap rounded-full border px-4 py-2 font-semibold transition-colors duration-200 ${
+                        pathname === item.href
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-primary/35 bg-primary/[0.08] text-primary hover:bg-primary hover:text-primary-foreground"
+                      }`
+                    : `relative whitespace-nowrap pb-1 transition-colors
+                        after:content-[''] after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-primary
+                        after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+                        hover:after:scale-x-100
+                        ${pathname === item.href ? 'text-primary after:scale-x-100' : 'text-foreground/70 hover:text-primary'}`
+                }
               >
                 {item.label}
               </Link>
@@ -201,7 +211,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 aria-label="Open menu"
-                className="tap -mr-1.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.03] transition-[background-color,transform] duration-200 ease-out-ui hover:bg-foreground/[0.06] active:scale-90 md:hidden"
+                className="tap -mr-1.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.03] transition-[background-color,transform] duration-200 ease-out-ui hover:bg-foreground/[0.06] active:scale-90 lg:hidden"
               >
                 <span className="relative block h-3.5 w-5">
                   <span className="absolute inset-x-0 top-0 h-[1.5px] rounded-full bg-foreground" />
